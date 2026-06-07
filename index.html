@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calidad del aire · Presentación final</title>
+  <meta name="description" content="Presentación editorial del proyecto Machine Learning para la Calidad del Aire." />
+  <link rel="stylesheet" href="styles/editorial.css" />
+</head>
+<body>
+  <div class="stage">
+    <main class="canvas" id="canvas" aria-label="Presentación final de calidad del aire">
+
+      <section class="slide s-cover is-active" id="s1">
+        <div class="issue-line">
+          <span>Calidad del aire · Fase 6</span>
+          <em>Vol. final · Junio 2026</em>
+        </div>
+        <div class="cover-grid">
+          <div class="cover-copy">
+            <span class="kicker">Reto Optimización No-Lineal</span>
+            <h1>Respirar datos, decidir con cautela.</h1>
+            <p class="standfirst">Un modelo de pronóstico de PM2.5 para convertir señales de sensor en decisiones defendibles.</p>
+            <div class="hand-note">
+              <svg class="mini-arrow" viewBox="0 0 90 28" aria-hidden="true">
+                <path d="M4 20 C22 6 48 5 73 14 M73 14 L65 6 M73 14 L62 21" />
+              </svg>
+              <span>video ejecutivo · 7 min</span>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <svg class="doodle hero-sensor" viewBox="0 0 520 430" aria-label="Sensor urbano recolectando partículas">
+              <g class="draw soft-grid">
+                <path d="M54 350 H474" />
+                <path d="M82 350 V304 H126 V350" />
+                <path d="M149 350 V260 H197 V350" />
+                <path d="M222 350 V292 H267 V350" />
+                <path d="M292 350 V240 H350 V350" />
+                <path d="M374 350 V278 H430 V350" />
+              </g>
+              <g class="draw sensor-tower">
+                <path d="M258 336 V154" />
+                <path d="M225 336 L258 154 L292 336" />
+                <path d="M226 250 H290" />
+                <path d="M238 205 H278" />
+                <circle cx="258" cy="126" r="30" />
+                <path d="M239 126 H277 M258 108 V145" />
+              </g>
+              <g class="draw signal">
+                <path d="M304 118 C350 84 416 90 464 130" />
+                <path d="M321 148 C358 126 405 128 440 158" />
+                <path d="M214 118 C168 84 102 90 54 130" />
+                <path d="M197 148 C160 126 113 128 78 158" />
+              </g>
+              <g class="particles">
+                <circle cx="96" cy="214" r="5" />
+                <circle cx="142" cy="166" r="3" />
+                <circle cx="378" cy="204" r="4" />
+                <circle cx="438" cy="236" r="6" />
+                <circle cx="330" cy="92" r="3" />
+                <circle cx="176" cy="104" r="4" />
+              </g>
+              <path class="draw data-line" d="M70 392 C122 372 157 403 204 382 S281 355 336 382 S419 395 474 366" />
+            </svg>
+            <figcaption><b>Figura 1.</b> Sensor D, datos temporales y partículas finas como señal de riesgo.</figcaption>
+          </figure>
+        </div>
+        <div class="colophon">
+          <span>Yoseba · Ángel · Pedro · Santiago</span>
+          <span>13,698 registros · 29 modelos · 1 decisión final</span>
+        </div>
+        <div class="folio"><span>Calidad del aire</span><span class="page">01 / 08</span></div>
+      </section>
+
+      <section class="slide s-problem" id="s2">
+        <div class="running-head"><span>Capítulo I · Problema</span><span>PM2.5 como señal sanitaria</span></div>
+        <div class="split">
+          <header class="ed-head">
+            <span>— Contexto —</span>
+            <h2>PM2.5 no es solo una columna.</h2>
+            <p>Es una señal de exposición ambiental: cuando el modelo suaviza un pico, puede comunicar calma donde debería comunicar cautela.</p>
+          </header>
+          <div class="visual-card lungs-card">
+            <svg class="doodle lungs" viewBox="0 0 520 520" aria-label="Partículas PM2.5 entrando a pulmones">
+              <g class="draw">
+                <path d="M260 78 V238" />
+                <path d="M260 238 C214 170 156 154 112 190 C64 228 72 330 98 394 C112 428 152 440 178 414 C213 378 216 298 260 238" />
+                <path d="M260 238 C306 170 364 154 408 190 C456 228 448 330 422 394 C408 428 368 440 342 414 C307 378 304 298 260 238" />
+                <path d="M260 128 C236 140 222 160 216 190" />
+                <path d="M260 128 C284 140 298 160 304 190" />
+              </g>
+              <g class="particle-field">
+                <circle cx="82" cy="92" r="6" />
+                <circle cx="121" cy="126" r="3" />
+                <circle cx="166" cy="88" r="4" />
+                <circle cx="397" cy="104" r="6" />
+                <circle cx="444" cy="148" r="3" />
+                <circle cx="356" cy="72" r="4" />
+                <path class="draw" d="M82 92 C126 108 178 142 222 190" />
+                <path class="draw" d="M397 104 C354 126 324 158 298 202" />
+              </g>
+              <text x="70" y="472" class="svg-label">partículas finas · rezagos · exposición</text>
+            </svg>
+            <div class="margin-note">Sensor D se eligió por cobertura y por tener dos periodos comparables.</div>
+          </div>
+        </div>
+        <div class="folio"><span>Comprensión del problema</span><span class="page">02 / 08</span></div>
+      </section>
+
+      <section class="slide s-etl" id="s3">
+        <div class="running-head"><span>Capítulo II · Preparación</span><span>ETL con criterio químico</span></div>
+        <header class="ed-head wide">
+          <span>— Del dato crudo al dato defendible —</span>
+          <h2>Limpiar fue una decisión científica.</h2>
+          <p>El pipeline filtró valores físicamente improbables, interpoló series temporales y generó rezagos para capturar la dinámica de corto plazo.</p>
+        </header>
+        <div class="etl-board">
+          <div class="etl-step">
+            <b>01</b>
+            <h3>Crudo</h3>
+            <p>28,654 registros con sensores C, D y E.</p>
+          </div>
+          <svg class="doodle etl-svg" viewBox="0 0 760 280" aria-label="Pipeline ETL del proyecto">
+            <g class="draw">
+              <path d="M42 110 H178" />
+              <path d="M178 110 L210 140 L178 170 H42 Z" />
+              <path d="M252 90 C310 50 388 55 436 108 C470 148 468 205 421 228 C361 257 274 229 248 171 C237 146 237 115 252 90 Z" />
+              <path d="M304 96 L380 216" />
+              <path d="M383 95 L305 215" />
+              <path d="M502 64 H704 V220 H502 Z" />
+              <path d="M528 180 C562 118 592 178 626 126 S676 104 690 146" />
+              <path d="M188 140 H248" />
+              <path d="M436 140 H502" />
+            </g>
+            <g class="particles blue">
+              <circle cx="70" cy="90" r="4" />
+              <circle cx="103" cy="141" r="7" />
+              <circle cx="145" cy="126" r="4" />
+              <circle cx="558" cy="166" r="4" />
+              <circle cx="616" cy="142" r="4" />
+              <circle cx="672" cy="124" r="4" />
+            </g>
+            <text x="56" y="232" class="svg-label">valores imposibles</text>
+            <text x="280" y="252" class="svg-label">criterio químico</text>
+            <text x="532" y="252" class="svg-label">dataset final</text>
+          </svg>
+          <div class="etl-step final">
+            <b>03</b>
+            <h3>Final</h3>
+            <p>13,698 filas, 25 columnas, cero nulos.</p>
+          </div>
+        </div>
+        <div class="pullquote">No todo outlier es basura; pero todo valor imposible debe explicarse antes de modelar.</div>
+        <div class="folio"><span>Preparación de datos</span><span class="page">03 / 08</span></div>
+      </section>
+
+      <section class="slide s-models" id="s4">
+        <div class="running-head"><span>Capítulo III · Modelación</span><span>Comparar antes de escoger</span></div>
+        <div class="model-layout">
+          <div class="model-copy">
+            <span class="kicker">29 modelos implementados</span>
+            <h2>Probamos amplitud antes de defender una decisión.</h2>
+            <p>Regresión, regularización, modelos robustos, KNN/SVR/árboles, ensambles, GBDT y redes recurrentes. El resultado de Fase 4 no fue un ganador absoluto: fue una terna para evaluar con más cuidado.</p>
+          </div>
+          <div class="model-orbit">
+            <svg class="doodle orbit" viewBox="0 0 620 560" aria-label="Mapa de familias de modelos">
+              <g class="draw orbit-lines">
+                <ellipse cx="310" cy="280" rx="225" ry="128" />
+                <ellipse cx="310" cy="280" rx="128" ry="225" transform="rotate(32 310 280)" />
+                <ellipse cx="310" cy="280" rx="128" ry="225" transform="rotate(-32 310 280)" />
+                <circle cx="310" cy="280" r="58" />
+              </g>
+              <g class="nodes">
+                <circle cx="310" cy="280" r="22" /><text x="310" y="286">PM</text>
+                <circle cx="110" cy="260" r="15" /><text x="78" y="222">OLS / Ridge</text>
+                <circle cx="514" cy="238" r="15" /><text x="468" y="202">GBDT</text>
+                <circle cx="202" cy="430" r="15" /><text x="138" y="472">KNN · SVR</text>
+                <circle cx="420" cy="420" r="15" /><text x="386" y="470">RNN</text>
+              </g>
+              <path class="draw highlight-line" d="M514 238 C456 212 388 220 336 262" />
+            </svg>
+            <div class="rank-note">
+              <b>Fase 4</b>
+              <span>Hist Gradient Boosting: RMSE 10.77</span>
+              <span>LightGBM: RMSE 10.79</span>
+              <span>Ridge/OLS: baseline interpretable</span>
+            </div>
+          </div>
+        </div>
+        <div class="folio"><span>Modelación</span><span class="page">04 / 08</span></div>
+      </section>
+
+      <section class="slide s-test" id="s5">
+        <div class="running-head"><span>Capítulo IV · Evaluación</span><span>Test reservado</span></div>
+        <div class="test-grid">
+          <div class="test-copy">
+            <span class="kicker">El bloque final cambió la conversación</span>
+            <h2>El modelo final no fue el más llamativo; fue el más defendible.</h2>
+            <p>Al abrir el test reservado, Ridge CV tuvo el mejor RMSE y R². Hist Gradient Boosting quedó como challenger porque conserva menor MAE y MAPE.</p>
+          </div>
+          <div class="scoreboard">
+            <div class="score-main">
+              <span>Modelo base</span>
+              <strong>Ridge CV</strong>
+              <em>RMSE 16.64 · R² 0.349</em>
+            </div>
+            <div class="bars" aria-label="Comparación de RMSE en test">
+              <div class="bar"><span>Ridge CV</span><i style="--w:95%"></i><b>16.64</b></div>
+              <div class="bar"><span>Hist GB</span><i style="--w:97%"></i><b>17.01</b></div>
+              <div class="bar"><span>LightGBM</span><i style="--w:100%"></i><b>17.47</b></div>
+            </div>
+          </div>
+        </div>
+        <svg class="doodle timeline" viewBox="0 0 1460 170" aria-label="Partición temporal train validación test">
+          <path class="draw" d="M60 92 H1390" />
+          <path class="draw" d="M60 92 C180 60 260 126 368 88 S594 62 710 95 S938 122 1062 84 S1284 70 1390 102" />
+          <g>
+            <rect x="60" y="112" width="760" height="22" />
+            <rect x="820" y="112" width="300" height="22" />
+            <rect x="1120" y="112" width="270" height="22" />
+          </g>
+          <text x="78" y="154">train 70%</text>
+          <text x="844" y="154">validación 15%</text>
+          <text x="1150" y="154">test 15%</text>
+        </svg>
+        <div class="folio"><span>Resultados finales</span><span class="page">05 / 08</span></div>
+      </section>
+
+      <section class="slide s-risk" id="s6">
+        <div class="running-head"><span>Capítulo V · Supuestos</span><span>Residuo, picos y riesgo</span></div>
+        <div class="risk-layout">
+          <div>
+            <span class="kicker">La parte incómoda</span>
+            <h2>El modelo falla justo donde el contexto importa más.</h2>
+            <p>Los residuos no son normales, conservan estructura temporal de largo plazo y los picos son la zona de mayor riesgo. Eso no lo invalida: define su uso.</p>
+          </div>
+          <div class="residual-panel">
+            <svg class="doodle residuals" viewBox="0 0 620 420" aria-label="Gráfico de residuos y picos">
+              <g class="draw axes">
+                <path d="M70 340 H552" />
+                <path d="M70 340 V58" />
+                <path d="M70 196 H552" />
+              </g>
+              <path class="draw residual-line" d="M88 198 C126 188 150 211 184 198 S240 170 274 202 S342 224 376 196 S432 160 462 202 S512 238 542 70" />
+              <g class="particles danger">
+                <circle cx="542" cy="70" r="8" />
+                <circle cx="462" cy="202" r="5" />
+                <circle cx="274" cy="202" r="5" />
+              </g>
+              <path class="draw magnifier" d="M468 92 A50 50 0 1 0 469 93 M504 128 L570 194" />
+              <text x="86" y="386" class="svg-label">residuos en el tiempo</text>
+            </svg>
+          </div>
+        </div>
+        <div class="risk-strip">
+          <span>Drift temporal</span>
+          <span>Picos subestimados</span>
+          <span>Un solo sensor</span>
+          <span>Reentrenar antes de escalar</span>
+        </div>
+        <div class="folio"><span>Riesgos y supuestos</span><span class="page">06 / 08</span></div>
+      </section>
+
+      <section class="slide s-impact" id="s7">
+        <div class="running-head"><span>Capítulo VI · Impacto</span><span>Precisión con límites</span></div>
+        <div class="impact-grid">
+          <div class="impact-copy">
+            <span class="kicker">Impacto real</span>
+            <h2>Un buen pronóstico no reemplaza una medición.</h2>
+            <p>El valor está en anticipar, priorizar y comunicar riesgo con honestidad. El daño aparece si una predicción se presenta sin incertidumbre.</p>
+          </div>
+          <svg class="doodle impact-triangle" viewBox="0 0 620 520" aria-label="Triángulo entre sensor, química y decisión">
+            <path class="draw" d="M310 72 L540 428 H80 Z" />
+            <g class="draw">
+              <path d="M310 72 V210" />
+              <path d="M80 428 L236 304" />
+              <path d="M540 428 L384 304" />
+            </g>
+            <g class="icons">
+              <path d="M286 128 H334 V174 H286 Z M310 174 V212 M294 212 H326" />
+              <path d="M166 380 C180 350 210 350 224 380 C238 410 198 422 166 380" />
+              <path d="M404 374 H484 M420 342 H470 M436 310 H456" />
+            </g>
+            <text x="270" y="54">sensor</text>
+            <text x="98" y="462">química</text>
+            <text x="392" y="462">decisión</text>
+          </svg>
+        </div>
+        <div class="impact-note">El modelo debe decir también cuándo no está seguro.</div>
+        <div class="folio"><span>Comunicación responsable</span><span class="page">07 / 08</span></div>
+      </section>
+
+      <section class="slide s-close" id="s8">
+        <div class="running-head"><span>Cierre</span><span>Modelo final y reflexión</span></div>
+        <div class="close-grid">
+          <div>
+            <span class="kicker">Conclusión</span>
+            <h2>Elegimos un modelo explicable para no vender certeza falsa.</h2>
+            <p>Ridge CV queda como modelo base; Hist Gradient Boosting como challenger. La decisión responsable es comunicar precisión, incertidumbre y alcance geográfico con la misma claridad.</p>
+            <div class="authors">
+              <span>Yoseba Michel Mireles Ahumada</span>
+              <span>Ángel Esparza Enríquez</span>
+              <span>Pedro Manuel Montes Valle</span>
+              <span>Santiago Pérez Mendoza</span>
+            </div>
+          </div>
+          <div class="stamp-board">
+            <div class="stamp">Modelo final</div>
+            <div class="final-metrics">
+              <b>RMSE 16.64</b>
+              <b>MAPE 4.00%</b>
+              <b>R² 0.349</b>
+            </div>
+            <svg class="doodle checklist" viewBox="0 0 520 360" aria-label="Checklist de despliegue responsable">
+              <g class="draw">
+                <path d="M94 72 H430 V292 H94 Z" />
+                <path d="M142 128 H386" />
+                <path d="M142 182 H386" />
+                <path d="M142 236 H386" />
+                <path d="M112 123 L124 135 L146 108" />
+                <path d="M112 177 L124 189 L146 162" />
+                <path d="M112 231 L124 243 L146 216" />
+              </g>
+              <text x="170" y="116">error visible</text>
+              <text x="170" y="170">reentrenamiento</text>
+              <text x="170" y="224">alcance documentado</text>
+            </svg>
+          </div>
+        </div>
+        <div class="folio"><span>Datos · química · responsabilidad</span><span class="page">08 / 08</span></div>
+      </section>
+
+      <nav class="deck-nav" aria-label="Navegación de slides">
+        <button type="button" data-dir="-1" aria-label="Slide anterior">←</button>
+        <div class="dots" aria-hidden="true"></div>
+        <button type="button" data-dir="1" aria-label="Slide siguiente">→</button>
+      </nav>
+    </main>
+  </div>
+  <script src="scripts/editorial.js"></script>
+</body>
+</html>

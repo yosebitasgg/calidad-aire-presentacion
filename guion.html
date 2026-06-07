@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calidad del aire · Guión vertical</title>
+  <meta name="description" content="Guión 9:16 para video ejecutivo del proyecto de calidad del aire." />
+  <link rel="stylesheet" href="styles/mobile-script.css" />
+</head>
+<body>
+  <main class="phone-stream" aria-label="Guión 9:16 para presentación de calidad del aire">
+
+    <section class="phone-card cover">
+      <div class="issue">Guión · 9:16 · celular</div>
+      <h1>Guión del equipo.</h1>
+      <p>Video ejecutivo de máximo 7 minutos. Dos slides por persona, con transiciones claras y tono editorial.</p>
+      <div class="crew-grid">
+        <div><b>Yoseba</b><span>Slides 1–2</span></div>
+        <div><b>Ángel</b><span>Slides 3–4</span></div>
+        <div><b>Pedro</b><span>Slides 5–6</span></div>
+        <div><b>Santiago</b><span>Slides 7–8</span></div>
+      </div>
+      <svg class="card-doodle cover-doodle" viewBox="0 0 320 220" aria-hidden="true">
+        <path d="M42 172 H282" />
+        <path d="M94 172 V116 H136 V172 M166 172 V88 H224 V172" />
+        <path d="M160 78 V38 M138 78 L160 38 L182 78" />
+        <path d="M198 52 C230 31 270 38 292 66" />
+        <circle cx="60" cy="70" r="6" /><circle cx="245" cy="114" r="4" /><circle cx="102" cy="42" r="3" />
+      </svg>
+      <footer>Calidad del aire · equipo 4</footer>
+    </section>
+
+    <section class="phone-card script-card yoseba" id="slide-1">
+      <header><span>Yoseba</span><b>Slide 01 · 0:00–0:45</b></header>
+      <h2>Respirar datos, decidir con cautela.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>Hola, somos el equipo de Calidad del Aire. Nuestro proyecto parte de una pregunta sencilla pero delicada: ¿podemos usar datos de sensores para anticipar PM2.5 sin vender una certeza que no tenemos? Trabajamos con metodología CRISP-DM, con ciencia de datos y criterio químico, para pasar de mediciones crudas a una decisión de modelo defendible.</p>
+      </div>
+      <div class="cue">Clave visual: señalar sensor, partículas y la línea de datos de la portada.</div>
+      <div class="next">Transición: “Primero, por qué PM2.5 importa.”</div>
+      <svg class="card-doodle" viewBox="0 0 280 180"><path d="M32 134 C78 116 112 145 154 125 S220 98 252 128"/><path d="M140 126 V52 M112 126 L140 52 L168 126"/><circle cx="54" cy="72" r="5"/><circle cx="214" cy="54" r="4"/></svg>
+    </section>
+
+    <section class="phone-card script-card yoseba" id="slide-2">
+      <header><span>Yoseba</span><b>Slide 02 · 0:45–1:30</b></header>
+      <h2>PM2.5 no es solo una columna.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>PM2.5 representa partículas finas que afectan directamente la exposición ambiental. Por eso no queríamos tratar la variable objetivo como un número abstracto. Elegimos el Sensor D porque tenía más datos y dos periodos comparables. Desde aquí aparece el primer supuesto importante: el modelo puede funcionar para este sensor y este periodo, pero no se debe generalizar sin validarlo.</p>
+      </div>
+      <div class="cue">Clave visual: explicar pulmones, partículas y alcance geográfico.</div>
+      <div class="next">Transición a Ángel: “Con ese alcance claro, Ángel explica cómo limpiamos los datos.”</div>
+      <svg class="card-doodle lungs-small" viewBox="0 0 280 200"><path d="M140 34 V94"/><path d="M140 94 C110 50 68 58 54 96 C40 136 58 166 78 158 C112 144 112 110 140 94"/><path d="M140 94 C170 50 212 58 226 96 C240 136 222 166 202 158 C168 144 168 110 140 94"/><circle cx="52" cy="40" r="5"/><circle cx="226" cy="54" r="4"/></svg>
+    </section>
+
+    <section class="phone-card script-card angel" id="slide-3">
+      <header><span>Ángel</span><b>Slide 03 · 1:30–2:15</b></header>
+      <h2>Limpiar fue una decisión científica.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>El ETL no fue solo programar limpieza. Quitamos o imputamos valores físicamente improbables: temperatura extrema, humedad fuera de rango, CO2 demasiado alto y CO improbable para exterior. Después interpolamos series temporales y creamos rezagos y medias móviles. El dataset final quedó en 13,698 filas y 25 columnas, ya sin nulos.</p>
+      </div>
+      <div class="cue">Clave visual: recorrer el flujo crudo → criterio químico → dataset final.</div>
+      <div class="next">Transición: “Con datos defendibles, ahora sí tenía sentido comparar modelos.”</div>
+      <svg class="card-doodle" viewBox="0 0 280 180"><path d="M32 74 H94 L116 96 L94 118 H32 Z"/><path d="M140 48 C178 32 222 52 228 92 C234 132 190 154 152 136 C116 120 108 66 140 48 Z"/><path d="M152 64 L214 126 M214 64 L152 126"/><path d="M236 68 H266 V128 H236 Z"/></svg>
+    </section>
+
+    <section class="phone-card script-card angel" id="slide-4">
+      <header><span>Ángel</span><b>Slide 04 · 2:15–3:00</b></header>
+      <h2>Probamos amplitud antes de decidir.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>En Fase 4 no nos casamos con un modelo de entrada. Probamos 29 modelos: regresiones, regularización, modelos robustos, KNN, SVR, árboles, ensambles, GBDT y redes recurrentes. En validación, Hist Gradient Boosting fue el mejor, LightGBM quedó casi empatado y Ridge/OLS se mantuvieron como baseline interpretable.</p>
+      </div>
+      <div class="cue">Clave visual: enseñar la órbita de familias y la terna que pasa a Fase 5.</div>
+      <div class="next">Transición a Pedro: “Pero la decisión real llega cuando abrimos el test.”</div>
+      <svg class="card-doodle orbit-small" viewBox="0 0 280 220"><ellipse cx="140" cy="108" rx="96" ry="52"/><ellipse cx="140" cy="108" rx="52" ry="96" transform="rotate(28 140 108)"/><circle cx="140" cy="108" r="18"/><circle cx="54" cy="98" r="8"/><circle cx="226" cy="92" r="8"/><circle cx="98" cy="176" r="8"/><circle cx="190" cy="174" r="8"/></svg>
+    </section>
+
+    <section class="phone-card script-card pedro" id="slide-5">
+      <header><span>Pedro</span><b>Slide 05 · 3:00–3:55</b></header>
+      <h2>El test cambió la conversación.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>En Fase 5 abrimos el 15% final reservado. Ahí el modelo más defendible fue Ridge CV: RMSE 16.64, MAPE 4.00% y R² 0.349. Hist Gradient Boosting tuvo menor MAE y MAPE, por eso queda como challenger. Pero Ridge gana en RMSE, en explicación y en menor riesgo de vender una caja negra.</p>
+      </div>
+      <div class="cue">Clave visual: leer primero Ridge CV y luego explicar challenger.</div>
+      <div class="next">Transición: “El resultado sirve, pero hay que hablar de dónde falla.”</div>
+      <div class="metric-stack"><b>16.64</b><span>RMSE Ridge CV</span><b>4.00%</b><span>MAPE final</span></div>
+    </section>
+
+    <section class="phone-card script-card pedro" id="slide-6">
+      <header><span>Pedro</span><b>Slide 06 · 3:55–4:50</b></header>
+      <h2>El modelo falla donde más importa.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>El diagnóstico de residuos es la parte crítica. No hay normalidad estricta, aparece estructura temporal de largo plazo y los picos de PM2.5 son más difíciles de anticipar. Esto no invalida el modelo, pero cambia su uso: debe tener monitoreo de error, reentrenamiento y reglas conservadoras cuando se acerque a umbrales de riesgo.</p>
+      </div>
+      <div class="cue">Clave visual: señalar el pico encerrado y conectar con riesgo sanitario.</div>
+      <div class="next">Transición a Santiago: “Entonces, ¿cuál es el impacto real?”</div>
+      <svg class="card-doodle residual-small" viewBox="0 0 280 190"><path d="M38 148 H250 M38 148 V34 M38 92 H250"/><path d="M48 92 C72 84 90 106 110 92 S150 72 170 96 S206 110 224 86 S242 60 252 38"/><circle cx="252" cy="38" r="7"/></svg>
+    </section>
+
+    <section class="phone-card script-card santiago" id="slide-7">
+      <header><span>Santiago</span><b>Slide 07 · 4:50–5:45</b></header>
+      <h2>Un buen pronóstico no reemplaza una medición.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>El impacto real del modelo está en anticipar y comunicar riesgo, no en reemplazar sensores ni autoridades ambientales. Si una predicción se entrega sin incertidumbre, puede producir falsa seguridad. Por eso el producto final debe mostrar precisión, límites y alcance geográfico con la misma fuerza que muestra la métrica.</p>
+      </div>
+      <div class="cue">Clave visual: triángulo sensor-química-decisión; repetir que el modelo apoya, no sustituye.</div>
+      <div class="next">Transición: “Con eso cerramos la decisión del proyecto.”</div>
+      <svg class="card-doodle triangle-small" viewBox="0 0 280 220"><path d="M140 42 L246 176 H34 Z"/><path d="M140 42 V104 M34 176 L110 128 M246 176 L170 128"/><circle cx="140" cy="70" r="10"/><circle cx="72" cy="160" r="10"/><circle cx="210" cy="160" r="10"/></svg>
+    </section>
+
+    <section class="phone-card script-card santiago" id="slide-8">
+      <header><span>Santiago</span><b>Slide 08 · 5:45–6:45</b></header>
+      <h2>Elegimos un modelo explicable.</h2>
+      <div class="say">
+        <strong>Decir:</strong>
+        <p>Cerramos con Ridge CV como modelo base y Hist Gradient Boosting como challenger. La conclusión no es que encontramos un modelo perfecto; es que elegimos uno defendible para el alcance del proyecto. En calidad del aire, la responsabilidad no está solo en predecir, sino en explicar cuándo no estamos seguros. Gracias.</p>
+      </div>
+      <div class="cue">Clave visual: checklist final; decir “modelo base, challenger y riesgos”.</div>
+      <div class="next">Cierre: mirar al equipo, pausa breve, abrir preguntas.</div>
+      <svg class="card-doodle checklist-small" viewBox="0 0 280 200"><path d="M60 38 H226 V164 H60 Z"/><path d="M84 78 L96 90 L116 66 M132 78 H202"/><path d="M84 116 L96 128 L116 104 M132 116 H202"/></svg>
+    </section>
+
+  </main>
+  <script src="scripts/mobile-script.js"></script>
+</body>
+</html>
